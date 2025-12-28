@@ -1,82 +1,70 @@
 # Speech Emotion Recognition System
 
-**Authors:** Muhammad Umer Yasin (Bitf22m519), Muhammad Aqib (Bitf22m521)
+**Authors:** Muhammad Umer Yasin (Bitf22m519), Muhammad Aqib (Bitf22m521)  
 **Dataset:** RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song)
 
 ---
 
 ## 📌 Project Overview
-This project builds a Machine Learning and Deep Learning pipeline to classify human emotions from speech audio. Over the course of three weeks, we progressed from raw data processing to classical ML classifiers, and finally to Deep Neural Networks.
+This project builds a comprehensive comparative pipeline to classify human emotions from speech audio. Over the course of four weeks, we implemented and evaluated three distinct paradigms of classification:
+1.  **Classical Machine Learning** (Feature Engineering + Random Forest)
+2.  **Deep Feed-Forward Networks** (FCNN/MLP on static features)
+3.  **Deep Sequence Modeling** (RNN, LSTM, GRU on time-series Data)
 
 The system analyzes audio files to detect 8 different emotions:
 `Neutral`, `Calm`, `Happy`, `Sad`, `Angry`, `Fearful`, `Disgust`, `Surprised`.
 
-## 📂 Project Structure & Deliverables
+---
 
-The project is organized into weekly deliverables, each building upon the last.
+## 📂 Deliverables & Results
+
+### 📄 [Final Consolidated Report (Deliverable 5)](Deliverable-5_Report.md)
+This is the complete technical documentation of the project, including Introduction, Methodology, Experiments, and Conclusion. **Start here for a full understanding.**
 
 ### 🔹 Week 1: Data Preprocessing
-**File:** `emotion_detection_week1.ipynb`
--   **Objective:** Data acquisition and exploratory data analysis.
--   **Tasks:**
-    -   Parsing RAVDESS filenames to extract labels (Actor, Emotion, Intensity).
-    -   Audio signal visualization (Waveforms, Spectrograms).
-    -   Data cleaning and metadata dataframe creation.
+-   **File:** `emotion_detection_week1.ipynb`
+-   **Objective:** Data acquisition, metadata parsing, and exploratory data analysis.
 
-### 🔹 Week 2: Feature Engineering & ML Baseline
-**File:** `emotion_detection_week2.ipynb`
--   **Objective:** Establishing a baseline using classical ML.
--   **Method:**
-    -   Extracted **38 Acoustic Features** using `Librosa`: MFCCs (Mean/Var), Zero Crossing Rate, RMS Energy, Spectral Centroid, Bandwidth, Rolloff.
-    -   Trained 4 Models: Logistic Regression, SVM, Gradient Boosting, and Random Forest.
--   **Result:** **Random Forest** achieved the best accuracy of **90.62%**.
+### 🔹 Week 2: Classical ML Baseline
+-   **File:** `emotion_detection_week2.ipynb`
+-   **Method:** extracted 38 statistical features (MFCCs, ZCR, RMS) and trained Random Forest.
+-   **Result:** **90.62% Accuracy** (Best Performer).
 
-### 🔹 Week 3: Deep Learning (FCNN)
-**File:** `emotion_detection_week3.ipynb`
--   **Objective:** Implementing a Deep Neural Network.
--   **Method:**
-    -   Designed a **Fully Connected Neural Network (FCNN/MLP)** using TensorFlow/Keras.
-    -   Architecture: 3 Hidden Layers (256, 128, 64 units) with ReLU and Dropout (0.3).
-    -   Standard Scaling applied to features for stable training.
--   **Result:** The Deep Learning model achieved a **Test Accuracy of 86.81%**.
+### 🔹 Week 3: Fully Connected Neural Network
+-   **File:** `emotion_detection_week3.ipynb`
+-   **Method:** 3-layer Deep MLP trained on static features with Dropout.
+-   **Result:** 86.81% Accuracy.
+
+### 🔹 Week 4: Recurrent Neural Networks (RNNs)
+-   **File:** `emotion_detection_week4.ipynb`
+-   **Method:** Trained Simple RNN, LSTM, and **Bidirectional GRU** on raw sequential MFCC data (T=200).
+-   **Result:** 72.40% Accuracy (Bi-GRU).
+
+---
+
+## 📊 Performance Comparison
+
+| Approach | Model | Accuracy | F1-Score |
+| :--- | :--- | :--- | :--- |
+| **Classical ML** | **Random Forest** | **90.62%** 🏆 | **0.91** |
+| **Deep Learning (Static)** | FCNN (MLP) | 86.81% | 0.87 |
+| **Deep Learning (Seq)** | Bidirectional GRU | 72.40% | 0.72 |
+| | Standard LSTM | 47.00% | 0.43 |
+
+![Model Comparison](model_comparison.png)
 
 ---
 
 ## 🚀 How to Run
 
 ### Prerequisites
-Install the required Python libraries:
 ```bash
 pip install numpy pandas matplotlib seaborn librosa scikit-learn tensorflow
 ```
 
-### Dataset
-Ensure the RAVDESS dataset is unzipped in the `./archive` directory.
-Structure: `./archive/Actor_01/*.wav`, etc.
-
-### Execution
-1.  **Extract Features**: Run `emotion_detection_week2.ipynb` first. This will process the audio files and generate `features.csv`.
+### Execution Order
+1.  **Extract Features**: Run `emotion_detection_week2.ipynb` to generate `features.csv`.
 2.  **Train Models**:
-    -   Run the rest of **Week 2 Notebook** to see Random Forest results.
-    -   Run **Week 3 Notebook** to train the Neural Network. It loads the `features.csv` generated in the previous step.
-
----
-
-## 📊 Results Summary
-
-| Approach | Model | Accuracy |
-| :--- | :--- | :--- |
-| **Classical ML (Week 2)** | Logistic Regression | 55.2% |
-| | SVM | 77.9% |
-| | **Random Forest** | **90.6%** 🏆 |
-| **Deep Learning (Week 3)** | Fully Connected NN (MLP) | 86.8% |
-
-*Note: While Random Forest slightly outperformed the simple FCNN on this structured feature set, Neural Networks offer greater potential for scaling with larger datasets or raw audio inputs (CNN/LSTM).*
-
----
-
-## 📄 Documentation
-Detailed reports for each week are available:
--   [Week 1 Report](Week1_Report.md)
--   [Week 2 Report](Week2_Report.md)
--   [Week 3 Report](Week3_Report.md)
+    -   Run `emotion_detection_week2.ipynb` for Random Forest.
+    -   Run `emotion_detection_week3.ipynb` for FCNN.
+    -   Run `emotion_detection_week4.ipynb` for RNN/LSTM/GRU models.
