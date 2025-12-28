@@ -1,0 +1,5 @@
+archive/
+.DS_Store
+__pycache__/
+*.zip
+features.csv
